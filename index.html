@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Balance Lab - 50 Ejercicios Paso a Paso</title>
+    <title>Balance Lab - 52 Ejercicios Paso a Paso</title>
     <style>
         :root { 
             --primary: #3b82f6; 
@@ -62,6 +62,10 @@
 
 <script>
 const db = {
+    // NUEVAS ECUACIONES (IMAGENES)
+    "fe+o2->fe2o3": { res: "4Fe + 3O₂ → 2Fe₂O₃", m: "tanteo", p: ["Contar átomos: Fe=1, O=2 en reactivos; Fe=2, O=3 en productos.", "Igualar Oxígeno: El MCM de 2 y 3 es 6. Colocamos 3 en O₂ y 2 en Fe₂O₃.", "Igualar Hierro: Con el coeficiente 2 en el producto, tenemos 4 Fe. Colocamos 4 en Fe reactivo."] },
+    "c8h7n3o2+h2o2->c8h5n3o4+h2o+hv": { res: "C₈H₇N₃O₂ + H₂O₂ → C₈H₅N₃O₄ + H₂O + hv", m: "redox", p: ["Identificar especies: El Luminol (C₈H₇N₃O₂) se oxida.", "Reducción: El Peróxido de hidrógeno (H₂O₂) se reduce.", "Transferencia de energía: La reacción libera energía luminosa (hv).", "Verificación: Se igualan átomos de C, N, O y H en ambos lados."] },
+
     // TANTEO (1-15)
     "h2+o2->h2o": { res: "2H₂ + O₂ → 2H₂O", m: "tanteo", p: ["Contar átomos iniciales: H=2, O=2 en reactivos; H=2, O=1 en productos.", "Ajustar Oxígeno: Colocar coeficiente 2 en H₂O.", "Ajustar Hidrógeno: Colocar coeficiente 2 en H₂ para tener 4 a cada lado."] },
     "n2+h2->nh3": { res: "N₂ + 3H₂ → 2NH₃", m: "tanteo", p: ["Nitrógeno está desequilibrado (2 vs 1). Colocamos un 2 en NH₃.", "Hidrógeno ahora tiene 6 en productos. Colocamos un 3 en H₂ reactivo.", "Verificación final: 2N y 6H en ambos lados."] },
@@ -84,7 +88,6 @@ const db = {
     "k2cr2o7+hcl->kcl+crcl3+cl2+h2o": { res: "K₂Cr₂O₇ + 14HCl → 2KCl + 2CrCl₃ + 3Cl₂ + 7H₂O", m: "redox", p: ["Cr⁺⁶ se reduce a Cr⁺³ (3e⁻ por átomo, 6e⁻ total).", "Cl⁻¹ se oxida a Cl₂⁰ (2e⁻ total).", "Relación 1:3 para Cr₂ y Cl₂.", "Ajustar agua y potasio al final."] },
     "cu+hno3->cu(no3)2+no+h2o": { res: "3Cu + 8HNO₃ → 3Cu(NO₃)₂ + 2NO + 4H₂O", m: "redox", p: ["Cu⁰ oxida a Cu⁺² (2e⁻).", "N⁺⁵ reduce a N⁺² (3e⁻).", "Intercambio: 3 para Cu y 2 para N reducido.", "Sumar nitrógenos totales (6 de sal + 2 de gas = 8) para el ácido."] },
     "zn+h2so4->znso4+h2": { res: "Zn + H₂SO₄ → ZnSO₄ + H₂", m: "redox", p: ["Zn⁰ a Zn⁺² (pierde 2e⁻).", "H⁺¹ a H₂⁰ (gana 2e⁻).", "Transferencia directa de 2 electrones. Balanceada."] },
-    "fe+o2->fe2o3": { res: "4Fe + 3O₂ → 2Fe₂O₃", m: "redox", p: ["Fe⁰ a Fe⁺³ (3e⁻). O₂⁰ a O⁻² (4e⁻ por molécula).", "MCM de electrones es 12. Coeficientes: 4 Fe y 3 O₂."] },
     "cu+h2so4->cuso4+so2+h2o": { res: "Cu + 2H₂SO₄ → CuSO₄ + SO₂ + 2H₂O", m: "redox", p: ["Cu⁰ a Cu⁺² (2e⁻). S⁺⁶ a S⁺⁴ (2e⁻).", "Transferencia de 2e⁻.", "Se requieren 2 moléculas de ácido (una reduce, otra forma sal)."] },
     "so2+h2s->s+h2o": { res: "SO₂ + 2H₂S → 3S + 2H₂O", m: "redox", p: ["S⁺⁴ se reduce a S⁰ (4e⁻).", "S⁻² se oxida a S⁰ (2e⁻).", "Multiplicar H₂S por 2 para igualar electrones. Total 3 azufres."] },
     "agno3+cu->cu(no3)2+ag": { res: "2AgNO₃ + Cu → Cu(NO₃)₂ + 2Ag", m: "redox", p: ["Ag⁺ a Ag⁰ (1e⁻). Cu⁰ a Cu⁺² (2e⁻).", "Multiplicar plata por 2 para equilibrar carga."] },
